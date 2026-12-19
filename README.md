@@ -272,3 +272,5 @@ Repeat this path for update and delete operations. Then trace registration/login
 **Project type:** Full-stack learning project / Todo CRUD application  
 **Frontend directory:** `app/`  
 **Backend directory:** `server/`
+
+`may be AI used to create readme file`
