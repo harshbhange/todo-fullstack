@@ -1,13 +1,12 @@
-import mongoose, { Schema } from 'mongoose';
-import type { IUser } from '../types';
-
+import mongoose, { Schema } from "mongoose";
+import type { IUser } from "../types";
 
 const UserSchema = new Schema<IUser>(
-    {
-        email: { type: String, required: true, unique: true },
-        password: { type: String, required: true }
-    },
-    { timestamps: true }
-)
+  {
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+  },
+  { timestamps: true },
+);
 
-export const User = mongoose.model<IUser>("User", UserSchema)
+export const User = mongoose.model<IUser>("User", UserSchema);

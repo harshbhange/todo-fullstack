@@ -1,4 +1,4 @@
 const parsCookie = () => {
-    return
-}
-export default parsCookie
+  return;
+};
+export default parsCookie;

@@ -1,29 +1,41 @@
-import TaskForm from '@/components/task-form'
-import TaskItem from '@/components/task-item'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import React from 'react'
+import { get_all_task_API } from "@/api/task.api"
+import TaskForm from "@/components/task-form"
+import TaskItem from "@/components/task-item"
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import { useApi } from "@/hooks/call-api-hooks"
+import type { GET_ALL_TASKS_API_RES_TYPE } from "@/types/type"
 
 export default function TaskCard() {
-
-    const taskDone = (id: string) => {
-        console.log(id)
-    }
-    const taskDelete = (id: string) => { }
+    const { data, refetch } = useApi<GET_ALL_TASKS_API_RES_TYPE>(get_all_task_API)
 
     return (
-        <main className="container max-w-2xl mx-auto max-h-screen flex justify-center items-center">
-            <Card className="w-[90%] mx-auto">
+        <main className="container mx-auto flex max-h-screen h-full max-w-2xl items-center justify-center">
+            <Card className="mx-auto w-[90%] overflow-auto">
                 <CardHeader>
                     <CardTitle className="text-center text-4xl">To do List </CardTitle>
-                    <CardDescription className=" text-center">Make task management essay</CardDescription>
+                    <CardDescription className="text-center">
+                        Make task management essay
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <TaskForm />
+                    <TaskForm refetch={refetch} />
                 </CardContent>
-                <CardFooter className="grid grid-cols-2 gap-4">
-                    <TaskItem task="something" id="23wdsd" taskDelete={taskDelete} taskDone={taskDone} />
-                    <TaskItem task="something" id="23wdsd" taskDelete={taskDelete} taskDone={taskDone} />
-                    <TaskItem task="something" id="23wdsd" taskDelete={taskDelete} taskDone={taskDone} />
+                <CardFooter className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {data?.data.map((item) => (
+                        <TaskItem
+                            _id={item._id}
+                            task={item.task}
+                            isDone={item.taskDone}
+                            refetch={refetch}
+                        />
+                    ))}
                 </CardFooter>
             </Card>
         </main>
